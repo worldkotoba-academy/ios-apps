@@ -38,7 +38,9 @@ struct ScoringView: View {
 
     private func scoringCard(_ sec: ExamSection, _ q: ExamQuestion) -> some View {
         let maxPts = q.points
-        let stepCount = maxPts >= 8 ? 4 : Int(maxPts.rounded())
+        // scoring が "steps:N" なら満点を N 等分した N+1 段階（DELE の作文のバンド 0〜3 など）
+        let custom = q.scoring.flatMap { $0.hasPrefix("steps:") ? Int($0.dropFirst(6)) : nil }
+        let stepCount = custom ?? (maxPts >= 8 ? 4 : Int(maxPts.rounded()))
         let steps: [Double] = stepCount <= 0 ? [0, maxPts]
             : (0...stepCount).map { Double($0) * maxPts / Double(stepCount) }
         return VStack(alignment: .leading, spacing: 8) {

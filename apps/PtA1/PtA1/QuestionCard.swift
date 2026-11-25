@@ -115,7 +115,7 @@ struct SharedChoicesCard: View {
             VStack(alignment: .leading, spacing: 6) {
                 ForEach(Array(section.sharedChoices.enumerated()), id: \.offset) { i, c in
                     HStack(alignment: .top, spacing: 8) {
-                        Text(mark(i + 1)).font(.footnote.weight(.bold))
+                        Text(mark(i + 1, shared: true)).font(.footnote.weight(.bold))
                         Text(c).font(contentFont(.footnote, 13)).fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -253,7 +253,7 @@ struct QuestionCard: View {
             }
         } label: {
             HStack(alignment: .top, spacing: 10) {
-                Text(mark(i)).font(.body.weight(.semibold))
+                Text(mark(i, shared: q.choices?.isEmpty ?? true)).font(.body.weight(.semibold))
                 Text(choice).font(contentFont(.body, 17)).multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 4)
@@ -325,8 +325,8 @@ struct QuestionCard: View {
             } else {
                 let ansText: String = {
                     switch q.kind {
-                    case .choice: return mark(q.answer ?? 0)
-                    case .multi:  return q.answerSet.sorted().map(mark).joined()
+                    case .choice: return mark(q.answer ?? 0, shared: q.choices?.isEmpty ?? true)
+                    case .multi:  return q.answerSet.sorted().map { mark($0) }.joined()
                     default:      return (q.accepted?.first ?? q.answerText ?? "")
                     }
                 }()
