@@ -47,7 +47,7 @@ struct HomeView: View {
                 }
             }
             .listStyle(.insetGrouped)
-            .navigationTitle("接客の日本語")
+            .navigationTitle("せっきゃくの味方")
             .searchable(text: $query, prompt: "日本語・ローマ字・नेपाली・番号")
             .navigationDestination(for: PhraseCategory.self) { CategoryView(cat: $0) }
             .navigationDestination(for: DetailRoute.self) { PhraseDetailView(route: $0) }
