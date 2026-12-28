@@ -51,7 +51,7 @@ struct SettingsView: View {
                 Section {
                     LabeledContent("収録", value: "31場面・\(store.all.count)フレーズ")
                     LabeledContent("バージョン", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
-                    Link("サポート・お問い合わせ", destination: URL(string: "https://worldkotoba-academy.github.io/nepali-restaurant-phrases-1000/app.html")!)
+                    Link("サポート・お問い合わせ", destination: URL(string: "https://worldkotoba-academy.github.io/nepali-restaurant-phrases-1000/app/")!)
                     Text("番号は書籍『日本の飲食店 接客フレーズ集1000』と同じです。")
                         .font(.footnote).foregroundStyle(.secondary)
                 } header: { Text("このアプリについて").textCase(nil) }
