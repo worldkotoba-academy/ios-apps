@@ -156,6 +156,7 @@ struct ShowToGuestView: View {
                     .font(.footnote).foregroundStyle(.gray)
             }
             .padding(28)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)      // 画面の中央に（iPad で右に寄っていた）
             .contentShape(Rectangle())
             .onTapGesture { speaker.speak(phrase, storeYomi: storeYomi, rate: rate) }
 
